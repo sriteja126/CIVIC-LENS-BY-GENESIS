@@ -20,5 +20,7 @@ email-validator>=2.1.0
 openai>=1.40.0
 google-generativeai>=0.8.0
 psycopg2-binary>=2.9.9
+pymysql>=1.1.0
+cryptography>=42.0.0
 # Optional for custom YOLOv8 weights:
 # ultralytics>=8.2.0

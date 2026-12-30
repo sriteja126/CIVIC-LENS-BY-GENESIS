@@ -48,9 +48,17 @@ app.include_router(admin.router)
 
 @app.get("/api/health")
 def health_check():
+    db_url = settings.DATABASE_URL.lower()
+    db_mode = (
+        "mysql"
+        if db_url.startswith("mysql")
+        else "postgresql"
+        if db_url.startswith("postgres")
+        else "local_sqlite"
+    )
     return {
         "status": "ok",
         "service": "CivicLens API",
-        "database_mode": "supabase_postgres" if settings.DATABASE_URL else "local_sqlite",
+        "database_mode": db_mode,
         "storage_mode": "supabase_storage" if settings.supabase_enabled else "local_uploads",
     }
