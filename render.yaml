@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: civiclens-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: OTP_PROVIDER
+        value: dev
+      - key: DEV_EXPOSE_OTP
+        value: "false"
+      - key: DEFAULT_SLA_HOURS
+        value: "72"
